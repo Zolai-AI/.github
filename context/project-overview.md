@@ -19,7 +19,7 @@ Fourteen independent component repositories under one org. The workspace root is
 | `zolai-ai.github.io` | `zolai-ai.github.io/` | GitHub Pages org site | ✅ Live |
 | `zolai-mcp-server` | `zolai-mcp-server/` | Legacy MCP wrapper (Cloudflare Worker) — live MCP is served by `zolai-core` | ⚠️ Legacy |
 | `zolai-landing` | `zolai-landing/` | Org landing page for zolai.space (React + Vite + Three.js) | ✅ Live |
-| `zolai-journey` | `zolai-journey/` | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) | ✅ Live |
+| `zolai-journey` | `zolai-journey/` | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) | 🔄 Early (DNS unverified) |
 | `zolai-explorer` | `zolai-explorer/` | Studio workbench for the zolai-core API at studio.zolai.space (React + Vite + shadcn/ui) | ✅ Live |
 | `zolai-tts` | `zolai-tts/` | Text-to-speech research and tooling (separate git repo, ignored by root) | 🔄 Early |
 | `zolai-ai-kit` | `zolai-ai-kit/` | Shared TS client/types (`@zolai/ai-kit`), linked into zolai-explorer (ADR-020, local-only) | 🔄 Early |
@@ -32,7 +32,7 @@ Fourteen independent component repositories under one org. The workspace root is
 | MCP server | https://mcp.zolai.space/mcp | ✅ LIVE (POST-only; served by `zolai-core`) |
 | Core API health | https://api.zolai.space/health | ✅ LIVE |
 | Studio workbench | https://studio.zolai.space/ | ✅ LIVE |
-| Journey timeline | https://journey.zolai.space/ | ✅ LIVE |
+| Journey timeline | https://journey.zolai.space/ | ⚠️ UNVERIFIED (2026-11-24 probe: DNS did not resolve) |
 
 ## Ecosystem Architecture
 

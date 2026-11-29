@@ -614,10 +614,12 @@ surfaces, so `native-deploy.sh mcp-landing` discriminates by **behaviour** (does
 **Goal** — make zolai-core's tool / function-calling stack callable from ChatGPT, Gemini and
 any MCP-capable client, without standing up a second implementation of the query logic.
 
-**Status of this entry:** the audit, the decision and the route contract are settled; the
-**MCP layer itself is not implemented, not deployed, and the DNS cutover has not been made.**
-Every claim below is either a command output reproduced here or marked *(code reading)* /
-*(operator-reported)*. Nothing is marked done that was not seen working.
+**Status of this entry:** RESOLVED (2026-10-18). The MCP layer is implemented and deployed in
+`zolai-core` at `mcp.zolai.space/mcp` (POST-only, verified). The DNS cutover was completed by
+deleting the Cloudflare Worker route; `mcp.zolai.space` now resolves to `zolai-core`. `zolai-mcp-server`
+Cloudflare Worker remains as legacy only. `GET /mcp` → 405 POST-only, `tools/list` → 8 anonymous
+tools, `dictionary_lookup(word=pasian)` → correct result. All claims verified via
+`scripts/verify-mcp-cutover.sh`: 14 PASS · 0 FAIL · 0 PENDING.
 
 ### The audit walked six layers; only two needed work
 

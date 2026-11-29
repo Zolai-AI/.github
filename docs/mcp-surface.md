@@ -1,8 +1,6 @@
 # MCP surface — Zolai platform
 
-**Status: PLANNED. Not implemented, not deployed.** This is the contract the surface is built
-against. `POST /mcp` does not exist in `zolai-core` yet and `mcp.zolai.space` is still the old
-Cloudflare Worker (see [Cutover](#cutover)); anything not yet true is labelled as such.
+**Status: IMPLEMENTED. Deployed and live.** `POST /mcp` exists in `zolai-core` at `mcp.zolai.space/mcp` (MCP cutover complete 2026-10-18). `zolai-mcp-server` Cloudflare Worker is legacy. Verified: `GET /mcp` → 405 POST-only, `tools/list` → 8 anonymous tools, `dictionary_lookup(word=pasian)` → correct result.
 
 ## What it is
 
