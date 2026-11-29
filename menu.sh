@@ -68,6 +68,28 @@ get_pid_by_port() {
     lsof -ti:"$port" 2>/dev/null | head -1
 }
 
+# Check if a port is reachable (actual health check)
+is_port_reachable() {
+    local port="$1"
+    local host="${2:-127.0.0.1}"
+    timeout 2 bash -c "echo > /dev/tcp/${host}/${port}" 2>/dev/null
+}
+
+# Wait for a port to become reachable (up to max_wait seconds)
+wait_for_port() {
+    local port="$1"
+    local max_wait="${2:-15}"
+    local elapsed=0
+    while [[ $elapsed -lt $max_wait ]]; do
+        if is_port_reachable "$port"; then
+            return 0
+        fi
+        sleep 1
+        elapsed=$((elapsed + 1))
+    done
+    return 1
+}
+
 # Start a service
 start_service() {
     local name="$1"
@@ -92,12 +114,18 @@ start_service() {
     nohup bash -c "$cmd" >>"$log_file" 2>&1 &
     local new_pid=$!
     echo "$new_pid" > "$pid_file"
-    sleep 2
-    if kill -0 "$new_pid" 2>/dev/null; then
-        log "$name started (PID: $new_pid)"
+    # Wait for the port to become reachable (actual health check)
+    # Vite can take 15-30s to start; uvicorn is faster
+    local wait_time=15
+    case "$name" in
+        core) wait_time=10 ;;
+        *) wait_time=20 ;;
+    esac
+    if wait_for_port "$port" "$wait_time"; then
+        log "$name started (PID: $new_pid, port: $port reachable)"
         return 0
     else
-        error "$name failed to start. Check $log_file"
+        error "$name failed to start — port $port not reachable after ${wait_time}s. Check $log_file"
         rm -f "$pid_file"
         return 1
     fi
@@ -150,14 +178,17 @@ stop_service() {
     return 0
 }
 
-# Show service status (never returns non-zero, safe with set -e)
+# Show service status (real port check, not just PID)
 status_service() {
     local name="$1"
     local port="$2"
     local pid_file="$PID_DIR/$name.pid"
 
-    if pid=$(is_running "$pid_file"); then
-        echo -e "  ${GREEN}●${NC} $name: RUNNING (PID: $pid, port: $port)"
+    if is_port_reachable "$port"; then
+        echo -e "  ${GREEN}●${NC} $name: RUNNING (port: $port reachable)"
+        return 0
+    elif pid=$(is_running "$pid_file"); then
+        echo -e "  ${YELLOW}●${NC} $name: PID alive ($pid) but port $port NOT reachable"
         return 0
     elif pid=$(get_pid_by_port "$port"); then
         echo -e "  ${YELLOW}●${NC} $name: RUNNING on port $port (PID: $pid, no PID file)"
