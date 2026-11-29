@@ -103,7 +103,7 @@ start_service() {
     fi
 }
 
-# Stop a service
+# Stop a service (force-kill: SIGTERM then SIGKILL, plus process group)
 stop_service() {
     local name="$1"
     local port="$2"
@@ -112,22 +112,33 @@ stop_service() {
 
     if pid=$(is_running "$pid_file"); then
         log "Stopping $name (PID: $pid)..."
-        kill "$pid" 2>/dev/null && stopped=1
+        kill -TERM "$pid" 2>/dev/null && stopped=1
         sleep 1
         if kill -0 "$pid" 2>/dev/null; then
-            kill -9 "$pid" 2>/dev/null
-            warn "$name force killed"
+            warn "$name did not stop gracefully, force killing..."
+            kill -KILL "$pid" 2>/dev/null && stopped=1
+            sleep 1
+            if kill -0 "$pid" 2>/dev/null; then
+                error "$name could not be killed (PID: $pid)"
+            fi
         fi
+        # Also kill any child processes in the same group
+        kill -KILL -"$pid" 2>/dev/null || true
     fi
 
     if pid=$(get_pid_by_port "$port"); then
         log "Stopping $name on port $port (PID: $pid)..."
-        kill "$pid" 2>/dev/null && stopped=1
+        kill -TERM "$pid" 2>/dev/null && stopped=1
         sleep 1
         if kill -0 "$pid" 2>/dev/null; then
-            kill -9 "$pid" 2>/dev/null
-            warn "$name on port $port force killed"
+            warn "$name on port $port did not stop gracefully, force killing..."
+            kill -KILL "$pid" 2>/dev/null && stopped=1
+            sleep 1
+            if kill -0 "$pid" 2>/dev/null; then
+                error "$name on port $port could not be killed (PID: $pid)"
+            fi
         fi
+        kill -KILL -"$pid" 2>/dev/null || true
     fi
 
     rm -f "$pid_file"
