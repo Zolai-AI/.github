@@ -341,3 +341,41 @@ L1 POS/Lexicon (D1-10)
 - Apply for grant (NSF DLI-DEL, UNESCO IDIL)
 - Build downstream: translation (MarianMT), RAG (Zolai-RAG), LLM fine-tune
 - Community launch (annotation platform, mobile vocab app)
+
+---
+
+## Gap-to-Plan Mapping
+
+> Every gap in [`../strategy/gap-register.md`](../strategy/gap-register.md) has a detailed fix plan in [`GAP_FIX_PLAN.md`](GAP_FIX_PLAN.md) and a target milestone in [`../strategy/versions-and-roadmap.md`](../strategy/versions-and-roadmap.md).
+
+| Gap | Priority | Milestone | Plan reference | Wave / When |
+|---|---:|---|---|---|
+| G-T1 API keys exposed | P0 | P1 | [GAP_FIX_PLAN#G-T1](GAP_FIX_PLAN.md#g-t1--api-keys-exposed-in-git-history) | Immediate / Wave 1 |
+| G-T2 Flaky tests regression guard | P1 | P1 | [GAP_FIX_PLAN#G-T2](GAP_FIX_PLAN.md#g-t2--broken--flaky-tests-regression-guard) | Wave 1 |
+| G-T3 Eval coverage thin | P1 | P2 | [GAP_FIX_PLAN#G-T3](GAP_FIX_PLAN.md#g-t3--evaluation-coverage-thin) | Wave 4 |
+| G-T4 API contracts unstable | P1 | P3 | [GAP_FIX_PLAN#G-T4](GAP_FIX_PLAN.md#g-t4--api-contracts-unstable) | Wave 5 |
+| G-T5 Deployment parity/prod path unclear | P1 | P1/P3 | [GAP_FIX_PLAN#G-T5](GAP_FIX_PLAN.md#g-t5--deployment-parity--prod-path-unclear) | Wave 1 (runbooks) / Wave 5 |
+| G-T6 MVP not launched | P2 | P3 | [GAP_FIX_PLAN#G-T6](GAP_FIX_PLAN.md#g-t6--mvp-not-launched) | Wave 5-6 |
+| G-D1 Datasets not fully audited | P1 | P2 | [GAP_FIX_PLAN#G-D1](GAP_FIX_PLAN.md#g-d1--datasets-not-fully-audited) | Wave 3 |
+| G-D2 Annotation/gold data pipeline missing | P1 | P2 | [GAP_FIX_PLAN#G-D2](GAP_FIX_PLAN.md#g-d2--annotation--gold-data-pipeline-missing) | Wave 3 |
+| G-D3 Data governance enforcement | P1 | P2 | [GAP_FIX_PLAN#G-D3](GAP_FIX_PLAN.md#g-d3--data-governance-enforcement) | Wave 3 |
+| G-D4 Bible & dictionary permission clarity | P1 | P1 | [GAP_FIX_PLAN#G-D4](GAP_FIX_PLAN.md#g-d4--bible--dictionary-permission-clarity) | Wave 1-2 |
+| G-R1 ZolaiBench not created | P1 | P2/P4 | [GAP_FIX_PLAN#G-R1](GAP_FIX_PLAN.md#g-r1--zolaibench-not-created) | Wave 4 / Wave 7 |
+| G-R2 Benchmark baselines missing | P1 | P2 | [GAP_FIX_PLAN#G-R2](GAP_FIX_PLAN.md#g-r2--benchmark-baselines-missing) | Wave 4 |
+| G-R3 No peer-reviewed publications | P2 | P4 | [GAP_FIX_PLAN#G-R3](GAP_FIX_PLAN.md#g-r3--no-peer-reviewed-publications) | Wave 7 |
+| G-R4 Knowledge graph / provenance layer | P2 | P4 | [GAP_FIX_PLAN#G-R4](GAP_FIX_PLAN.md#g-r4--knowledge-graph--provenance-layer) | Wave 6-7 |
+| G-C1 Contributor onboarding friction | P2 | P4 | [GAP_FIX_PLAN#G-C1](GAP_FIX_PLAN.md#g-c1--contributor-onboarding-friction) | Wave 6 |
+| G-C2 No active community | P2 | P4 | [GAP_FIX_PLAN#G-C2](GAP_FIX_PLAN.md#g-c2--no-active-community) | Wave 6+ |
+| G-B1 Sustainability plan undefined | P2 | P5 | [GAP_FIX_PLAN#G-B1](GAP_FIX_PLAN.md#g-b1--sustainability-plan-undefined) | Wave 7 |
+| G-B2 No paying users / no revenue | P3 | P5 | [GAP_FIX_PLAN#G-B2](GAP_FIX_PLAN.md#g-b2--no-paying-users--no-revenue) | Post-P3 |
+| G-O1 AGPL/MIT scope confusion | P0 | P1 | [GAP_FIX_PLAN#G-O1](GAP_FIX_PLAN.md#g-o1--agplmit-scope-confusion) | Wave 1 |
+| G-O2 Auth decision pending | P1 | P3 | [GAP_FIX_PLAN#G-O2](GAP_FIX_PLAN.md#g-o2--auth-decision-pending) | Wave 5 |
+| G-O3 Documentation fragmentation / source-of-truth drift | P1 | P0 | [GAP_FIX_PLAN#G-O3](GAP_FIX_PLAN.md#g-o3--documentation-fragmentation--source-of-truth-drift) | Continuous / Wave 1 |
+| G-O4 Decision records incomplete | P2 | P0/P5 | [GAP_FIX_PLAN#G-O4](GAP_FIX_PLAN.md#g-o4--decision-records-incomplete) | Wave 1 / ongoing |
+| G-F1 Scope boundary not explicit | P1 | P0 | [GAP_FIX_PLAN#G-F1](GAP_FIX_PLAN.md#g-f1--scope-boundary-not-explicit) | Wave 1 |
+| G-F2 Bus factor = 1 | P2 | P4 | [GAP_FIX_PLAN#G-F2](GAP_FIX_PLAN.md#g-f2--bus-factor--1) | Wave 6+ |
+| VR-01 Version/release discipline not enforced | P1 | P0 | [GAP_FIX_PLAN#VR-01](GAP_FIX_PLAN.md#vr-01--github-versionrelease-discipline-not-enforced) | Wave 1 |
+| VR-02 No per-repo version audit | P2 | P0/P1 | [GAP_FIX_PLAN#VR-02](GAP_FIX_PLAN.md#vr-02--no-per-repo-version-audit) | Wave 1-2 |
+| VR-03 Roadmap not mapped to gap closure | P1 | P0 | [GAP_FIX_PLAN#VR-03](GAP_FIX_PLAN.md#vr-03--roadmap-not-mapped-to-gap-closure) | Done (this pass) / maintain |
+
+**Maintenance:** When a gap moves, update this table, [`../strategy/gap-register.md`](../strategy/gap-register.md), and [`../strategy/versions-and-roadmap.md`](../strategy/versions-and-roadmap.md) in the same change.

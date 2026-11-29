@@ -3,7 +3,7 @@ title: "Zolai AI — Strategic Roadmap"
 description: "Prioritized action plan with NOW/NEXT/LATER/DEFER/DO NOT DO classification"
 author: "OpenCode orchestra conductor"
 created: 2026-09-18
-last_updated: 2026-09-18
+last_updated: 2026-11-25
 status: current
 source: "01-strategic-audit.md"
 ---
@@ -26,6 +26,8 @@ Every action classified by: **Impact × Urgency × Strategic Importance × Effor
 | **LATER** | Do when ready (Month 4-12) | Medium impact, high effort |
 | **DEFER** | Do when conditions change | Low impact or blocked |
 | **DO NOT DO** | Remove from plan | Low value, high cost, wrong timing |
+
+> **Alignment (2026-11-25):** For versioned milestones and gap-by-gap fix plans, see [`versions-and-roadmap.md`](versions-and-roadmap.md) and [`../planning/GAP_FIX_PLAN.md`](../planning/GAP_FIX_PLAN.md). This strategic roadmap remains the horizon narrative; the versions doc is the milestone/gap execution map.
 
 ---
 

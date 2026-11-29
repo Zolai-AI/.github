@@ -2,7 +2,7 @@
 title: "Security Audit — Zolai-AI"
 description: "Security assessment of Zolai AI ecosystem"
 created: 2026-09-13
-last_updated: 2026-09-13
+last_updated: 2026-11-25
 status: completed
 category: audit
 ---
@@ -87,3 +87,16 @@ Need to verify all repos have proper `.gitignore` for `.env` files.
 - [ ] Set up GitHub Secrets / Cloudflare Secrets for CI/CD
 - [ ] Audit git history for exposure window
 - [ ] Update deployment docs to use secret managers
+
+## Verification Update (2026-11-25, workspace scan)
+
+**Scope:** in-repo verification only; no secrets printed; no key rotation performed.
+
+- [x] **Tracked .env files scan:** `git ls-files` across workspace repos found only `.env.example` / `.env.production.example` files and `zolai-explorer/.env.production` (contains only `VITE_API_BASE` public URL and comments; no secret values).
+- [x] **.gitignore coverage:** `.env` ignore pattern present in all checked repos; created `zolai-ai.github.io/.gitignore` (previously missing).
+- [ ] **Rotate all exposed keys/tokens:** NOT VERIFIED — requires founder/infra access outside workspace.
+- [ ] **Audit git history for exposure window:** NOT VERIFIED — requires dedicated history scan and secret-rotation decision.
+- [ ] **Set up GitHub Secrets / Cloudflare Secrets for CI/CD:** NOT VERIFIED — external infra.
+- [ ] **Update deployment docs to use secret managers:** NOT VERIFIED — needs doc/infra review.
+
+**Status:** P0 remediation remains **open** until rotation/history audit/secret-manager migration are confirmed by the owner.

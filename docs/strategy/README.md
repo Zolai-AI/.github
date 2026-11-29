@@ -2,7 +2,7 @@
 title: "Zolai AI Strategy & OKR Documents"
 description: "Master index of strategic planning documents (Architecture v2)"
 created: 2026-09-18
-last_updated: 2026-09-18
+last_updated: 2026-11-25
 status: CONFIRMED
 ---
 
@@ -20,7 +20,10 @@ status: CONFIRMED
 | [advisors-and-mentors.md](advisors-and-mentors.md) | Advisor vacant; whitepaper ideas |
 | [advisor-log.md](advisor-log.md) | Meeting log (PLANNED) |
 | [decisions.md](decisions.md) | Decision register |
-| [gap-register.md](gap-register.md) | Cross-cutting gaps |
+| [scope-boundary.md](scope-boundary.md) | Scope boundary draft (founder confirmation required) |
+| [gap-register.md](gap-register.md) | Cross-cutting gaps (canonical inventory) |
+| [versions-and-roadmap.md](versions-and-roadmap.md) | Versioning scheme, milestones, gap-to-roadmap map |
+| [../planning/GAP_FIX_PLAN.md](../planning/GAP_FIX_PLAN.md) | Per-gap fix plans, owners, acceptance criteria |
 | [08-25-percent-arrangement.md](08-25-percent-arrangement.md) | Public stub only (details private) |
 
 ## Strategic foundation (detailed)
@@ -59,5 +62,6 @@ status: CONFIRMED
 2. Agents: `docs/context/project-context.md`
 3. Authority map: `docs/governance/source-of-truth.md`
 4. Immediate action: `05-90-day-okr.md` + `15-execution-plan.md`
+5. Gaps & delivery: `gap-register.md` → `../planning/GAP_FIX_PLAN.md` → `versions-and-roadmap.md`
 
 See also: [`../DOCUMENTATION_CHANGELOG.md`](../DOCUMENTATION_CHANGELOG.md)

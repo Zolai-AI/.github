@@ -197,3 +197,59 @@ Its `profile/README.md` renders on the org Overview page.
 
 ### Role in the org
 Profile repo + community standards. No application code, no API, no tests.
+
+## Zolai Orchestra Agents (OpenCode CLI)
+
+Five zolai-specific orchestra agents are installed for full OpenCode CLI
+operation across coding, docs, and learning. They live in
+`~/.config/opencode/agents/` and are mirrored in `.opencode/agents/` at the
+workspace root.
+
+| Agent | File | Role |
+|-------|------|------|
+| `zolai-conductor` | `zolai-conductor.md` | Master coordinator — runs plan → implement → verify → review automatically |
+| `zolai-planner` | `zolai-planner.md` | Phase 1: creates concrete plans with file paths, commands, acceptance criteria |
+| `zolai-implementer` | `zolai-implementer.md` | Phase 2: implements changes per plan, commits per repo |
+| `zolai-verifier` | `zolai-verifier.md` | Phase 3: runs lint, tests, typecheck; confirms no secrets/personal paths |
+| `zolai-reviewer` | `zolai-reviewer.md` | Phase 4: final quality review, correctness, architecture invariants |
+
+### Usage
+
+Invoke any agent via the OpenCode `subagent` tool:
+
+```js
+subagent({
+  agent: "zolai-conductor",
+  description: "Implement feature X across zolai-core and zolai-web",
+  prompt: "Goal: <your goal here>"
+})
+```
+
+Or use the conductor to auto-run the full loop:
+
+```js
+subagent({
+  agent: "zolai-conductor",
+  description: "Auto-run orchestra loop",
+  prompt: "Goal: <your goal> — run all phases automatically and report the final result"
+})
+```
+
+The conductor spawns planner → implementer → verifier → reviewer in sequence,
+looping back to implementer on verification failure (max 3 fix loops).
+
+### Full Tool Access
+
+All zolai orchestra agents have full permission to call every OpenCode tool:
+`subagent`, `bash`, `webfetch`, `websearch`, `glob`, `grep`, `read`, `shell`,
+`execute`, `skill`, `generate_image`, `generate_video`, `question`. No tool
+restrictions — they can fully operate the OpenCode CLI with zolai workspace
+settings.
+
+### Repo Scoping
+
+- Work in ONE repo at a time; never glob across `**/` from root
+- Read the target repo's `AGENTS.md` + `context/` six-file set first
+- Use `bun` for JS/TS repos, `uv` for Python repos
+- Follow the Data Layer Standard: no personal paths, storage by config
+- Commit only to `main` with conventional commits
