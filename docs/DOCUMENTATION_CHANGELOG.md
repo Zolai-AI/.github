@@ -2,11 +2,38 @@
 title: "Documentation Architecture v2 — Changelog"
 description: "History of major documentation restructures"
 created: 2026-09-18
-last_updated: 2026-09-19
+last_updated: 2026-11-25
 status: CONFIRMED
 ---
+## 2026-11-29 — NVIDIA model evaluation + gap evidence (G-T3, G-R2)
+
+- Created [`architecture/09-nvidia-model-evaluation.md`](architecture/09-nvidia-model-evaluation.md) — full evaluation of all 30 models from `https://integrate.api.nvidia.com/v1/models`, probed at `/v1/chat/completions` with 5 Zolai language questions, with and without ZVS 2018 knowledge context (commit 3f9dc9c, 2026-11-29).
+- Updated [`strategy/gap-register.md`](strategy/gap-register.md) — G-T3 and G-R2 marked MITIGATING with evaluation evidence (10 chat-capable models × 5 task families, baselines with commit/env/date).
+- Updated [`research/gaps.md`](research/gaps.md) — RG-2 and RG-3 updated with evaluation evidence.
+- Updated [`planning/GAP_FIX_PLAN.md`](planning/GAP_FIX_PLAN.md) — G-T3 and G-R2 acceptance criteria marked met.
+- Updated [`context/progress-tracker.md`](context/progress-tracker.md) — session entry for model evaluation work.
+- Regenerated [`zolai-journey/src/data/journey.json`](zolai-journey/src/data/journey.json) — new milestone for 2026-11-29.
+
+| Field | Value |
+|-------|-------|
+| Version | Documentation Architecture v2.8 |
+| What changed | NVIDIA model evaluation doc + gap evidence + journey regeneration |
+| Why | Close G-T3 (evaluation coverage) and G-R2 (benchmark baselines) with reproducible model baselines |
+| Source | `docs/architecture/09-nvidia-model-evaluation.md` |
+| Reviewer | Pending (Founder) |
+
+
 
 # Documentation Changelog
+
+## 2026-11-25 — Gap register rewrite + versions/roadmap + GAP_FIX_PLAN
+
+- Rewrote [`strategy/gap-register.md`](strategy/gap-register.md) with milestone columns, fix-plan references, and acceptance criteria per gap
+- Created [`strategy/versions-and-roadmap.md`](strategy/versions-and-roadmap.md) defining versioning scheme, milestones P0–P5, gap-to-milestone map, release checklist, and review cadence
+- Created [`planning/GAP_FIX_PLAN.md`](planning/GAP_FIX_PLAN.md) with per-gap fix plans, owners, and verification steps
+- Aligned `project.yaml:version.current` and `CHANGELOG.md` to `2.0.0`; added version history
+- Updated `gaps.md` to link to canonical gap register and GAP_FIX_PLAN plans
+- Updated `strategy/README.md` with new doc cross-references\n
 
 ## 2026-09-19 — Gap fixes + completion plan (Wave 1 + Wave 3 pre-staging)
 
