@@ -1,3 +1,29 @@
+## 2026-11-29 (Session — NVIDIA Integration API model evaluation for Zolai language tasks)
+
+**Scope:** Probed all 30 models from `https://integrate.api.nvidia.com/v1/models` at the chat completions endpoint, testing each both without and with ZVS 2018 Zolai knowledge context. Documented results in `docs/architecture/09-nvidia-model-evaluation.md`.
+
+### What was done
+
+- Listed all 30 models via `/v1/models`
+- Probed each chat-capable model at `/v1/chat/completions` with 5 Zolai-specific questions (word order, pasian/pathian, 4 tones, ergative `in`, yes/no `hiam`)
+- Tested each question both without Zolai knowledge (base model) and with ZVS 2018 context injected
+
+### Results
+
+**Chat-capable: 10 of 30** — `minimax-m3.1-flash`, `mistral-large-4-1t-a52b`, `ising-calibration-1.5-31b`, `nemotron-3-nano-omni-30b-a3b-reasoning`, `nemotron-3-ultra-550b-a55b`, `nemotron-3.5-bolt-e4b`, `nemotron-3.5-lightning-30b-a3b`, `nemotron-3.5-super-vl-120b-a12b`, `poolside/laguna-xs-2.1`, `step-5-preview`
+
+**Already knows Zolai (no context needed):** `nemotron-3-nano-omni-30b-a3b-reasoning`, `nemotron-3.5-super-vl-120b-a12b`, `step-5-preview`
+
+**Learns correctly from context:** `nemotron-3-ultra-550b-a55b` (550B — largest), `minimax-m3.1-flash`, `nemotron-3.5-bolt-e4b`, `poolside/laguna-xs-2.1`
+
+**Do not use:** `ising-calibration-1.5-31b` (wrong tones/question particle), `nemotron-3.5-lightning-30b-a3b` (empty responses)
+
+### Next actions
+
+- Use `nemotron-3-ultra-550b-a55b` with Zolai context for RAG tasks (zolai-core, MCP, explorer)
+- Use `nemotron-3-nano-omni-30b-a3b-reasoning` for lightweight Zolai QA
+- Always include ZVS 2018 context in system prompt for orthography consistency
+
 ## 2026-11-25 (Session — Plan status refresh & continuation pass)
 
 **Scope:** Reviewed and refreshed active plan files across the workspace root. No code behavior changes; documentation/status only.
