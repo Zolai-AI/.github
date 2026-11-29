@@ -93,9 +93,9 @@ zolai-ai/                          # Workspace root (10 repos)
 | `fapa` | `tapa` | life/son |
 | `bawipa` | `topa` | Lord |
 | `siangpahrang` | `kumpipa` | Savior |
-| `cu/cun` | `tua` | that (conjunction) |
-| `suah` | `suahtakna` | holiness |
-| `nunnak` | `nuntakna` | life |
+| `suah` | `suahtakna` | salvation/redemption |
+
+> **Dialect intrusion (not Zolai):** `cu`/`cun` are Hakha/Lai forms, not Zolai words. Do not use them in Zolai text; use `tua` for "that/when" where context fits.
 
 ## Quick Start for ChatGPT
 

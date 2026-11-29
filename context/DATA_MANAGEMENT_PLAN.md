@@ -1,7 +1,8 @@
 # Zolai-AI Data Management Plan
 
-**Status:** ACTIVE  
+**Status:** ACTIVE (reference)
 **Last Updated:** 2026-09-08
+**Last reviewed:** 2026-11-25 — reviewed; align execution with data-layer standards (builders target scratch DBs, never `data/zolai.db` directly; storage engine selected by configuration).
 
 ## Objective
 

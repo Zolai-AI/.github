@@ -39,7 +39,7 @@ code but many claims remain only partially verified — see
 We credit **source materials** used to build the Zolai learning system. Source corpora
 (Bible translations, TongDot/TongSan dictionaries, and other corpora) are processed into a
 cleaned, ZVS-2018-aligned canonical database (`data/zolai.db`, SQLite WAL) —
-**126 user tables / 2.80 GB / 3,266,049 rows (as of 2026-10-30)**.
+**~132 tables (schema owned by `zolai-core`); snapshot 2026-10-30: ~126 user tables / ~2.80 GB / ~3.27M rows.**
 See `zolai-datasets` CREDITS for attribution. Public accessibility ≠ unrestricted reuse.
 
 ### Key resources
@@ -68,21 +68,23 @@ See `zolai-datasets` CREDITS for attribution. Public accessibility ≠ unrestric
 
 | Repo | Purpose | Status |
 |------|---------|:------:|
-| `zolai-core` | Python toolkit + RAG Knowledge Brain | Active |
-| `zolai-web` | Learner platform (Next.js + Hono + Prisma) | Active |
+| `.github` | Org profile + community files + workflows (this repo) | Active |
+| `zolai-core` | Python toolkit + RAG Knowledge Brain; serves MCP at `/api/v1/mcp` | Active |
+| `zolai-web` | Learner platform (Next.js + Hono + Prisma) | Beta |
 | `zolai-tauri` | Offline desktop app (Tauri 2) | Early |
-| `zolai-datasets` | Bilingual corpora & datasets | Active |
-| `zolai-training` | LoRA/QLoRA + GGUF (later-stage focus) | Early |
+| `zolai-datasets` | Bilingual corpora & datasets (HF/Kaggle) | Active |
+| `zolai-training` | LoRA/QLoRA fine-tuning + GGUF export | Research |
 | `zolai-wiki` | Knowledge base (grammar, vocab, curriculum) | Active |
-| `zolai-mcp-server` | Legacy MCP wrapper — the live MCP server is a route in `zolai-core` | Legacy |
-| `zolai-landing` | Org landing (zolai.space) | Live |
-| `zolai-tts` | Text-to-speech research and tooling | Early |
-| `zolai-journey` | Cinematic history timeline (React + Vite) | Early |
-| `zolai-explorer` | Studio workbench at studio.zolai.space (React + Vite + shadcn/ui) | Live |
 | `zolai-ai.github.io` | GitHub Pages org site | Live |
+| `zolai-mcp-server` | Legacy MCP wrapper — live MCP server is a route in `zolai-core` | Legacy |
+| `zolai-landing` | Org landing page for zolai.space (React + Vite + Three.js) | Live |
+| `zolai-journey` | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) | Live |
+| `zolai-explorer` | Studio workbench for the zolai-core API at studio.zolai.space (React + Vite + shadcn/ui) | Live |
+| `zolai-tts` | Text-to-speech research and tooling (separate git repo) | Early |
+| `zolai-ai-kit` | Shared TS client/types (`@zolai/ai-kit`) — linked into zolai-explorer (ADR-020, local-only) | Early |
 | `zolai-ai-local` (local-only) | Local Gemini research workspace; not an org repo | Local |
 
-13 repos are listed above; `zolai-ai-local` is local-only (not published under the org).
+14 org repos are listed above, plus `zolai-ai-local` (local-only, not published under the org).
 
 ## Bible corpus
 

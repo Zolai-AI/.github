@@ -245,7 +245,7 @@ mcp() { curl -sS -X POST https://mcp.zolai.space/mcp -H 'Content-Type: applicati
 # 1. transport alive — the binding's 405 + Allow: POST (NOT 406; no SSE is offered)
 curl -sS -D- -o /dev/null https://mcp.zolai.space/mcp | grep -Ei '^(HTTP|allow)'
 # 1b. a client that asks for SSE anyway still gets JSON, never a 406
-mcp '{"jsonrpc":"2.0","id":9,"method":"ping"}' 
+mcp '{"jsonrpc":"2.0","id":9,"method":"ping"}'
 # 2. the landing page is the GENERATED one, not the Worker's hand-drafted page. Since
 #    the cutover both are text/html, so assert the registry markers, not the content-type
 curl -sS https://mcp.zolai.space/ | grep -c 'data-tool'   # expect the registry's count
@@ -267,6 +267,7 @@ the call is refused, *and* the refusal does not reveal that `knowledge_stats` is
 ## Language
 
 Tool output follows the platform's ground truth: **ZVS 2018 orthography**, SOV word order,
-ergative `in`. Deprecated forms (`pathian`, `ram`, `fapa`, `bawipa`, `siangpahrang`, `cu`/`cun`)
-are wrong wherever they appear, including in an MCP answer — a tool that would need one returns
-the evidence it has and says so rather than emit the form.
+ergative `in`. Deprecated Zolai forms (`pathian`, `ram`, `fapa`, `bawipa`, `siangpahrang`) and
+dialect intrusions not used in Zolai (`cu`/`cun`, Hakha/Lai) are wrong wherever they appear,
+including in an MCP answer — a tool that would need one returns the evidence it has and says so
+rather than emit the form.

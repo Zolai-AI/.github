@@ -1,77 +1,26 @@
-# UI Context
+# UI Context — Zolai-AI Workspace
 
-## Theme
+## Brand / Visual Direction
 
-[Describe the overall visual language — e.g. Dark only.
-No light mode. The design language is a dark technical
-workspace — near-black backgrounds, layered surfaces,
-and vivid accent colors for interactive elements.]
+- **Brand accent:** `#00E0FF` (cyan) on deep navy `#0A192F` (org logo/theme).
+- **Tone:** clear, respectful, community-first; language preservation over hype.
+- **Language:** English UI copy by default; Tedim Zolai content must follow ZVS 2018.
 
-## Colors
+## Per-Repo UI Notes
 
-[Define your color tokens as CSS custom properties.
-All components must use these tokens — no hardcoded
-hex values.]
+| Repo | UI Stack | Notes |
+|------|----------|-------|
+| `zolai-web` | Next.js 15, React 19, Tailwind v4, shadcn/ui, TanStack Query | Learner platform; dark-capable app UI; Hono API. |
+| `zolai-landing` | Vite 6, React 19, Tailwind v4, Motion | Marketing site at zolai.space; animated sections. |
+| `zolai-journey` | Vite 6, React 19, Tailwind v4, Framer Motion | Cinematic timeline at journey.zolai.space; Chinese-inspired ink-wash aesthetic. |
+| `zolai-explorer` | Vite 6, React 19, Tailwind v4, shadcn/ui, TanStack Query | Studio workbench at studio.zolai.space; read-mostly API surface. |
+| `zolai-tauri` | Tauri 2 + web frontend | Desktop shell; native feel, offline-first. |
+| `zolai-ai.github.io` | Static HTML/CSS | Simple org landing page; no build step. |
 
-| Role            | CSS Variable       | Value    |
-| --------------- | ------------------ | -------- |
-| Page background | `--bg-base`        | `#[hex]` |
-| Surface         | `--bg-surface`     | `#[hex]` |
-| Primary text    | `--text-primary`   | `#[hex]` |
-| Muted text      | `--text-muted`     | `#[hex]` |
-| Primary accent  | `--accent-primary` | `#[hex]` |
-| Border          | `--border-default` | `#[hex]` |
-| Error           | `--state-error`    | `#[hex]` |
-| Success         | `--state-success`  | `#[hex]` |
+## Shared UI Rules
 
-## Typography
-
-| Role      | Font              | Variable      |
-| --------- | ----------------- | ------------- |
-| UI text   | [e.g. Geist Sans] | `--font-sans` |
-| Code/mono | [e.g. Geist Mono] | `--font-mono` |
-
-## Border Radius
-
-| Context           | Class            |
-| ----------------- | ---------------- |
-| Inline / small UI | `rounded-[size]` |
-| Cards / panels    | `rounded-[size]` |
-| Modals / overlays | `rounded-[size]` |
-
-## Component Library
-
-[e.g. shadcn/ui on top of Tailwind. Components live
-in components/ui/. Use the CLI to add new components
-rather than writing from scratch.]
-
-## Layout Patterns
-
-- [Pattern — e.g. Editor: full-viewport split with
-  left sidebar, center canvas, right sidebar]
-- [Pattern — e.g. Sidebars: fixed width with border separator]
-- [Pattern — e.g. Modals: centered overlay with backdrop blur]
-- [Pattern — e.g. Navbar: top bar with bottom border]
-
-## Icons
-
-[e.g. Lucide React. Stroke-based icons only. Sizes:
-h-4 w-4 for inline, h-5 w-5 for buttons.]
-
-## Skills (UI / UX)
-
-Use these installed skills when designing or implementing UI. They complement
-`web-design-guidelines` and `shadcn` (Agent Skills) — do not replace them.
-
-| Skill | When to use |
-| ----- | ----------- |
-| `ui-ux-pro-max` | Product/page UI reasoning, stack-aware patterns, UX guidelines; optional `search.py` (Python 3) for CSV design data |
-| `brand` | Logo, voice, color/type identity, brand guideline sync |
-| `design-system` | Tokens, component specs, Tailwind integration; hierarchical pages via `design-system/MASTER.md` when needed |
-| `ui-styling` | Tailwind/shadcn theming, responsive utilities, canvas fonts |
-| `web-design-master` | Page/section/layout design, color systems, typography scale, accessibility, design QA review |
-
-**Persist → this file:** When a skill (or `--persist` / design-system output) produces tokens,
-colors, typography, or component conventions, write the durable choices into
-`context/ui-context.md` (project source of truth). Keep long hierarchical design
-docs in `design-system/` only when the project needs multi-page token trees.
+- Prefer shadcn/ui primitives in React apps that already use shadcn; do not add competing UI kits.
+- Reuse existing components before creating new ones; record reuse decisions in repo AGENTS when required.
+- Keep accessibility in mind: semantic HTML, labels, focus states, contrast.
+- Do not hardcode secrets or personal paths in client code.
+- For new UI work, check the repo's own `AGENTS.md` and `context/ui-context.md` before editing.

@@ -4,196 +4,156 @@
 **Mission:** Preserve & teach Tedim Zolai (ZVS 2018) with a RAG-first bilingual AI toolkit for the Zomi people.
 
 ## Scope
-Eleven independent repos under one org. Workspace root coordinates but is NOT a git repo (P-Core pattern).
 
-| Repo | Role |
-|------|------|
-| `.github` | Org profile + community + workflows (meta-repo) |
-| `zolai-core` | Python toolkit + RAG Knowledge Brain |
-| `zolai-web` | Learner platform (Next.js + Hono + Prisma) |
-| `zolai-tauri` | Offline desktop app (Tauri 2) |
-| `zolai-datasets` | Bilingual corpora & datasets (HF/Kaggle) |
-| `zolai-training` | LoRA/QLoRA fine-tuning + GGUF export |
-| `zolai-wiki` | Knowledge base (grammar, vocab, curriculum) |
-| `zolai-ai.github.io` | GitHub Pages landing site |
-| `zolai-mcp-server` | Legacy MCP Worker — the live MCP server is a route inside `zolai-core` |
-| `zolai-landing` | Org landing page for zolai.space (React + Vite + Three.js) |
-| `zolai-journey` | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) |
-| `zolai-explorer` | Studio workbench for the zolai-core API at studio.zolai.space (React + Vite + shadcn/ui) |
+Fourteen independent component repositories under one org. The workspace root is the `.github` org-profile git repo that coordinates shared docs, context, and governance; each component also has its own git repo.
+
+| Repo | Path | Role | Status |
+|------|------|------|--------|
+| `.github` | `.` (root) | Org profile + community files + workflows | ✅ Active |
+| `zolai-core` | `zolai-core/` | Python toolkit + RAG Knowledge Brain; serves MCP at `/api/v1/mcp` | ✅ Active |
+| `zolai-web` | `zolai-web/` | Learner platform (Next.js + Hono + Prisma) | 🔄 Beta |
+| `zolai-tauri` | `zolai-tauri/` | Offline desktop app (Tauri 2) | 🔄 Early |
+| `zolai-datasets` | `zolai-datasets/` | Bilingual corpora & datasets (HF/Kaggle) | ✅ Active |
+| `zolai-training` | `zolai-training/` | LoRA/QLoRA fine-tuning + GGUF export | 🔄 Research |
+| `zolai-wiki` | `zolai-wiki/` | Knowledge base (grammar, vocab, curriculum) | ✅ Active |
+| `zolai-ai.github.io` | `zolai-ai.github.io/` | GitHub Pages org site | ✅ Live |
+| `zolai-mcp-server` | `zolai-mcp-server/` | Legacy MCP wrapper (Cloudflare Worker) — live MCP is served by `zolai-core` | ⚠️ Legacy |
+| `zolai-landing` | `zolai-landing/` | Org landing page for zolai.space (React + Vite + Three.js) | ✅ Live |
+| `zolai-journey` | `zolai-journey/` | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) | ✅ Live |
+| `zolai-explorer` | `zolai-explorer/` | Studio workbench for the zolai-core API at studio.zolai.space (React + Vite + shadcn/ui) | ✅ Live |
+| `zolai-tts` | `zolai-tts/` | Text-to-speech research and tooling (separate git repo, ignored by root) | 🔄 Early |
+| `zolai-ai-kit` | `zolai-ai-kit/` | Shared TS client/types (`@zolai/ai-kit`), linked into zolai-explorer (ADR-020, local-only) | 🔄 Early |
 
 ## Live URLs
 
 | Service | URL | Status |
 |---------|-----|--------|
 | Landing page | https://zolai.space/ | ✅ LIVE |
-| MCP server | https://mcp.zolai.space/mcp | ✅ LIVE |
+| MCP server | https://mcp.zolai.space/mcp | ✅ LIVE (POST-only; served by `zolai-core`) |
+| Core API health | https://api.zolai.space/health | ✅ LIVE |
 | Studio workbench | https://studio.zolai.space/ | ✅ LIVE |
+| Journey timeline | https://journey.zolai.space/ | ✅ LIVE |
 
 ## Ecosystem Architecture
 
 ```
-zolai-wiki (knowledge) → zolai-core (RAG ingest/retrieve/ngram) → zolai-web + zolai-tauri
-/data (4GB shared) → zolai-datasets (build/publish) → zolai-training (LoRA/QLoRA)
-zolai-core (/api/v1/mcp, OAuth 2.1) → mcp.zolai.space (nginx) → ChatGPT, Gemini, Claude, Cursor, VS Code (MCP protocol)
-zolai-landing → Cloudflare Pages → zolai.space (org landing page)
-zolai-journey → Cloudflare Pages → journey.zolai.space (cinematic history timeline)
-zolai-explorer → studio.zolai.space (API studio workbench)
+zolai-wiki (knowledge) ──→ zolai-core (RAG ingest/retrieve/ngram) ──→ zolai-web + zolai-tauri
+/data (shared, git-ignored) ──→ zolai-datasets (build/publish) ──→ zolai-training (LoRA/QLoRA)
+zolai-core (/api/v1/mcp, OAuth 2.1) ──→ mcp.zolai.space (nginx) ──→ ChatGPT, Gemini, Claude, Cursor, VS Code
+zolai-landing ──→ Cloudflare Pages ──→ zolai.space
+zolai-journey ──→ Cloudflare Pages ──→ journey.zolai.space
+zolai-explorer ──→ studio.zolai.space (API studio workbench)
+zolai-ai-kit (@zolai/ai-kit) ──→ shared TS client/types for explorer/web consumers
 ```
 
-## Language Learning Features
+## Key Principles
 
-### Core Capabilities
+1. **RAG-first** — Ground AI in verified Tedim sources; prevent hallucination.
+2. **ZVS 2018** — All content follows Zolai Vowel System 2018 standard.
+3. **Community validation** — Community feedback is a first-class quality input.
+4. **Open source** — Public where legally and ethically appropriate; MIT for org code.
+5. **Offline-first** — Desktop/mobile must work without internet.
+6. **Data sovereignty** — Community owns linguistic data; Zomi contexts respected.
 
-| Feature | Description | Data Source |
-|---------|-------------|-------------|
-| **Bilingual Translation** | EN↔ZO with 84,490 ZO→EN + 64,025 EN→ZO entries | SQLite database |
-| **Grammar Checking** | SOV validation, negation patterns, question formation | grammar_patterns table (5,560) |
-| **Context-Aware Translation** | Per-book/meaning-shift detection, idiom detection | word_usage table (269,903) |
-| **Vocabulary Quiz** | 8 quiz types (bible, phrases, reverse, frequency) | vocabulary table (104,906) |
-| **Sentence Analysis** | Word-by-word breakdown with interlinear glossing | bible_verses table (31,102) |
-| **Progressive Learning** | 8 CEFR levels (A1-C2) with spaced repetition | training_exercises table (82,159) |
-| **Bible Study Engine** | Verse-by-verse analysis with morphological breakdown | bible_verses table (31,102) |
-| **Paragraph Analysis** | Style profiling, paraphrase, multi-style generation | Reference materials |
-| **Training Data Generation** | Grammar-aware synthesis from Bible templates | Bible + grammar_patterns |
-| **Proficiency Testing** | 232 questions across 6 CEFR levels | All tables |
+## Design Patterns
 
-### AI-Powered Features
+| Pattern | Where | Purpose |
+|---------|-------|---------|
+| RAG-first retrieval | zolai-core, web, tauri | Ground answers in verified sources |
+| Dual-database ZO↔EN | all repos | Separate direction-optimized tables/indices |
+| Microservice brain | zolai-core `/api/v1/*` | One RAG service for web/desktop/MCP |
+| Offline-first | zolai-tauri | Full functionality without internet |
+| Monorepo data layer | `/data` (git-ignored) | Single source for corpora, models, cache |
 
-| Feature | Implementation | API |
-|---------|----------------|-----|
-| **RAG Translation** | Dictionary-first → phrase match → AI fallback | pcore-brain API |
-| **Grammar Correction** | ZVS 2018 compliance + pattern matching | Internal validator |
-| **Sentence Validation** | Multi-source attestation (dict + Bible + corpus) | Word attestation module |
-| **Context Validation** | Bible-based plausibility scoring | Context validator module |
+## Data Layer Standard
 
-### Bible as Corpus (Not Religious)
+- **No personal paths.** Never hardcode `/home/<user>/...`. Use `$ZOLAI_WORKSPACE`, `$ZOLAI_PROJECTS`, `$ZOLAI_BACKUPS`, or resolve from `Path(__file__)` / env vars.
+- **Storage selected by configuration, never by code.** SQLite for local/dev/offline; PostgreSQL for server. Switching engines must not require editing source.
+- **Builders must not target the shared core DB.** Scripts that rebuild their own schema must write to scratch files, not `data/zolai.db` (schema owned by `zolai-core`, 132 tables).
+- **Frontend data layer is config-driven.** One adapter seam, explicit DTOs, canonical query keys, no storage-shaped UI. See `context/architecture.md` and ADR-021.
 
-**Why Bible:** The Bible is our **primary training corpus** because it is the **only complete, trusted, EN/ZO parallel corpus** available for Tedim Zolai:
+## Current Data (CONFIRMED)
 
-- **31,102 parallel verses** (EN↔ZO) — no other source comes close
-- **Complete text** — all 66 books, covering all registers (narrative, poetry, dialogue, law)
-- **Multiple versions** — TDB77, Tedim2010, Hakha, Falam, Paite
-- **Community-validated** — decades of translation work by native speakers
-- **Publicly available** — open access for language preservation
+`data/zolai.db` is the canonical SQLite Knowledge Brain (schema owned by `zolai-core`; ~132 tables). Representative content tables:
 
-**Note:** We use the Bible as a *language learning corpus*, not for religious purposes.
-
-### Training Data Generation
-
-| Dataset | Entries | Purpose |
-|---------|---------|---------|
-| Translation pairs | 58,694 | EN↔ZO sentence pairs |
-| Negation exercises | 26,061 | Negation pattern practice |
-| Question exercises | 24,738 | Question formation practice |
-| Pronoun exercises | 21,735 | Pronoun agreement practice |
-| Error correction | 8,987 | Grammar correction practice |
-| Vocabulary quizzes | 38,988 | Word meaning practice |
-
-### ZVS 2018 Compliance
-
-All AI output enforces ZVS 2018 orthography rules:
-
-| Rule | Correct | Forbidden | Meaning |
-|------|---------|-----------|---------|
-| God | `pasian` | `pathian` | God |
-| earth | `gam` | `ram` | earth/land |
-| life/son | `tapa` | `fapa` | life/son |
-| Lord | `topa` | `bawipa` | Lord |
-| Savior | `kumpipa` | `siangpahrang` | Savior |
-| that | `tua` | `cu/cun` | that (conjunction) |
-| holiness | `suahtakna` | `suah` | holiness (context-dependent) |
-| life | `nuntakna` | `nunnak` | life (context-dependent) |
-
-## Data Status
-
-All data lives in `data/zolai.db` (SQLite WAL, ~2.3GB, 99 tables, ~3.3M rows).
-
-The `*_import` tables are staging copies produced by the JSONL pipeline; the
-canonical tables below are the primary source of truth.
-
-| Table | Rows | Status |
-|-------|------|--------|
+| Table | Rows (approx.) | Status |
+|-------|----------------:|--------|
 | dictionary (ZO→EN) | 84,490 | ✅ |
 | dictionary_en_zo (EN→ZO) | 64,025 | ✅ |
 | bible_verses | 31,102 | ✅ |
-| grammar_patterns | 5,560 | ✅ |
-| phrases | 10,722 | ✅ |
 | vocabulary | 104,906 | ✅ |
 | translations | 207,623 | ✅ |
 | word_usage | 269,903 | ✅ |
-| training_exercises | 82,159 | ✅ |
-| syllable_data | 189,563 | ✅ |
 | word_alignments | 385,120 | ✅ |
+| syllable_data | 189,563 | ✅ |
+| training_exercises | 82,159 | ✅ |
+| grammar_patterns | 5,560 | ✅ |
+| phrases | 10,722 | ✅ |
 | proverbs | 8,203 | ✅ |
 
-Source corpora (Bible translations, TongDot/TongSan dictionaries, web-scraped corpus)
-are processed into our own cleaned, ZVS-2018-aligned database. See `data/CREDITS.md`
-for full attribution.
+> Row counts drift as ingestion runs. Treat `data/zolai.db` and the `zolai-core` schema as authoritative; refresh counts via the core data layer rather than hardcoding them in code.
 
-## Live URLs
+## Data Quality
 
-| Service | URL | Status |
-|---------|-----|--------|
-| Landing page | https://zolai.space/ | ✅ LIVE |
-| MCP server | https://mcp.zolai.space/mcp | ✅ LIVE |
-| Studio workbench | https://studio.zolai.space/ | ✅ LIVE |
+- **ZVS compliance (sampled, 2026-10):** 92.6% compliant, 7.4% need normalization.
+- **Critical patterns:** `ou→au` (3,077), `^aw→au` (219), `^oo→o` (189), `aa→a` (17).
+- **Known gap:** POS coverage is low (~2.3% in older snapshots); enrichment is ongoing.
 
-## Ecosystem Architecture
+## Key Decisions
 
-```
-zolai-wiki (knowledge) → zolai-core (RAG ingest/retrieve/ngram) → zolai-web + zolai-tauri
-/data (4GB shared) → zolai-datasets (build/publish) → zolai-training (LoRA/QLoRA)
-zolai-core (/api/v1/mcp, OAuth 2.1) → mcp.zolai.space (nginx) → ChatGPT, Gemini, Claude, Cursor, VS Code (MCP protocol)
-zolai-landing → Cloudflare Pages → zolai.space (org landing page)
-zolai-journey → Cloudflare Pages → journey.zolai.space (cinematic history timeline)
-zolai-explorer → studio.zolai.space (API studio workbench)
-```
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| RAG-first AI | Retrieval before generation | Prevent hallucination, ground in sources |
+| Dual-database | Separate ZO→EN and EN→ZO | Direction-optimized lookup & embeddings |
+| `zolai.db` as brain | Single canonical SQLite DB | Simple, portable, offline-capable |
+| Org-split repos | 14 repos under Zolai-AI | Clear ownership, independent CI/CD |
+| MCP via zolai-core | `/api/v1/mcp` on core API | One live service, not a separate wrapper |
 
-## Key Features for Learners
+## ZVS 2018 Quick Reference
 
-1. **Bilingual Search** — Search Zolai↔English with context examples
-2. **Grammar Checker** — Real-time ZVS 2018 compliance checking
-3. **Bible Study** — Verse-by-verse with morphological breakdown
-4. **Vocabulary Builder** — Spaced repetition with 8 quiz types
-5. **Sentence Analyzer** — Word-by-word breakdown with interlinear glossing
-6. **Progressive Lessons** — CEFR A1-C2 curriculum with spaced repetition
-7. **Proficiency Tests** — 232 questions across 6 CEFR levels
-8. **Translation Helper** — Context-aware EN↔ZO translation
-9. **Offline Mode** — Full functionality in Tauri desktop app
+| Rule | Wrong | Correct |
+|------|-------|---------|
+| `aa` not used | `taang`, `saan` | `tang`, `san` |
+| `ou` → `au` | `nou`, `toun` | `nau`, `taun` |
+| `aw` → `au` (initial) | `awn`, `awl` | `aun`, `aul` |
+| `oo` → `o` (initial) | `oom`, `oong` | `om`, `ong` |
 
-## Zolai Language Quick Reference
+### Dialectal Mappings (Preserve in Dialect Tables)
 
-### 4 Tones (like Chinese)
-| Tone | Name | Example | Meaning |
-|------|------|---------|---------|
-| T1 | High | khem | lie/deceive |
-| T2 | High Falling | (sandhi only) | — |
-| T3 | Low | khem | thin/weak |
-| T4 | Creaky | zu | rain (with guah-) |
-
-### Tone Sandhi (19 rules)
-- T1 + T3 → T2 + T3
-- T3 + T1 → T2 + T1
-- T3 + T3 → T2 + T3
-- T3 + T4 → T3 + T2
-- T4 + T1 → T4 + T1 (unchanged)
-
-### Core Grammar
-- **Word order**: SOV (Subject-Object-Verb)
-- **Ergative**: `in` marks transitive agent
-- **Negation**: `kei` (all persons), `lo` (literary, standalone)
-- **Questions**: `hiam` (yes/no), `diam` (rhetorical), `bang hang` V S `hiam` (content)
-- **Pronouns**: `a` (agreement), `amah` (emphasis)
-- **Future**: `ding`, negation: `kei ding`
-
-### Forbidden Forms (ZVS 2018)
-| Forbidden | Correct | Meaning |
-|-----------|---------|---------|
-| `pathian` | `pasian` | God |
+| Tedim | Pau Cin Hau | English |
+|-------|-------------|---------|
+| `Pasian` | `Pathian` | God |
+| `inn` | `in` | house/home |
+| `im` | `eim` | my (possessive) |
+| `kei` | `keimah` | I (1st person) |
+| `ong` | `hung` | come (motion) |
+| `aa` | `ah` | at (locative) |
+| `na` | `nong` | you/your |
+| `lo` | `lo` | not (negation) |
+| `hi` | `hi` | this/is |
+| `le` | `leh` | and/with |
+| `in` | `in` | in/at (postposition) |
+| `pen` | `pen` | topic marker |
+| `teng` | `te` | plural marker |
+| `Kha Siangtho` | `Kha Siangtho` | Holy Spirit |
+| `Topa` | `Pasian` | God |
 | `ram` | `gam` | earth/land |
 | `fapa` | `tapa` | life/son |
 | `bawipa` | `topa` | Lord |
-| `siangpahrang` | `kumpipa` | Savior |
-| `cu/cun` | `tua` | that (conjunction) |
-| `suah` | `suahtakna` | holiness |
-| `nunnak` | `nuntakna` | life |
+| `siangpahrang` | `kumpipa` | king |
+| `suah` | `suahtakna` | salvation/redemption |
+| `nunnak` | `nuntakna` | life (Stem II nominalization) |
+
+> **Dialect intrusion (not Zolai):** `cu`/`cun` are Hakha/Lai forms, not Zolai words. Do not use them in Zolai text; use the appropriate Zolai form (e.g., `tua` for "that/when" where context fits).
+
+## Where to Look Next
+
+| Need | File |
+|------|------|
+| Agent entry point | `AGENTS.md` |
+| Canonical project context | `docs/context/project-context.md` |
+| Architecture | `context/architecture.md` |
+| Code standards | `context/code-standards.md` |
+| Data governance | `context/DATA_GOVERNANCE.md` |
+| Data management | `context/DATA_MANAGEMENT_PLAN.md` |
+| Source-of-truth matrix | `docs/governance/source-of-truth.md` |

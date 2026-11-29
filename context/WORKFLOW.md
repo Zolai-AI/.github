@@ -217,7 +217,7 @@ GRAMMAR RULES:
 - Negation: kei (all persons); lo (literary, standalone, NO agreement)
 - Questions: hiam (yes/no), bang hang (content question)
 - Past simple: khin; Completive: ta; Future: ding; Progressive: lai
-- FORBIDDEN: pathian→pasian, ram→gam, fapa→tapa, bawipa→topa, siangpahrang→kumpipa, cu/cun→tua
+- FORBIDDEN: pathian→pasian, ram→gam, fapa→tapa, bawipa→topa, siangpahrang→kumpipa; Dialect intrusion (not Zolai): cu/cun→tua (context-dependent)
 
 INSTRUCTIONS:
 - Reply ONLY with the translation, no explanations
@@ -261,7 +261,7 @@ INSTRUCTIONS:
 ```bash
 # 1. Add entries to database (manual or via script)
 sqlite3 data/dictionary/db/master_unified_dictionary.db \
-  "INSERT INTO entries (headword, pos, english, sources, entry_version, zvs_compliance_status) 
+  "INSERT INTO entries (headword, pos, english, sources, entry_version, zvs_compliance_status)
    VALUES ('newword', 'noun', '[\"translation\"]', 'manual', 'v1.0', 'pending');"
 
 # 2. Review new entries

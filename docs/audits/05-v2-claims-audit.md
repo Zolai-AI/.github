@@ -108,7 +108,7 @@ Verification of claims from the previous "SylBreak4All Complete" report against 
 | fapa → tapa | ✅ | Need test | NOT_VERIFIED |
 | bawipa → topa | ✅ | Need test | NOT_VERIFIED |
 | siangpahrang → kumpipa | ✅ | Need test | NOT_VERIFIED |
-| cu/cun → tua | ✅ | Need test | NOT_VERIFIED |
+| cu/cun (Hakha/Lai dialect intrusion, not Zolai) → tua | ✅ | Need test | NOT_VERIFIED |
 | suah → suahtakna | ✅ | Need test | NOT_VERIFIED |
 | nunnak → nuntakna | ✅ | Need test | NOT_VERIFIED |
 

@@ -1,3 +1,29 @@
+## 2026-11-25 (Session — Plan status refresh & continuation pass)
+
+**Scope:** Reviewed and refreshed active plan files across the workspace root. No code behavior changes; documentation/status only.
+
+### What was updated
+
+- **`data/MASTER_PLAN.md`**: Added status-refresh note, marked verified/stale items, clarified next actions.
+- **`data/conductor/plan-round2-full-learning.md`**: Added refresh log; confirmed R2-A executed, M4.13 owner-gate still pending; remaining tracks require owner sequencing/gate decisions.
+- **`data/conductor/plan-r2a-db-consolidation.md`**: Added refresh note; execution complete, M4.13 owner sign-off pending.
+- **`context/MASTER_PLAN.md`**: Added status refresh header and current-state notes.
+- **`context/DATA_MANAGEMENT_PLAN.md`**: Added refresh note (reviewed; keep as reference, align with data-layer standards).
+- Per-repo plan/roadmap/progress-tracker files: inventoried; root-level plans updated in this pass. Per-repo trackers remain owned by their repos and should be updated when work lands in those repos.
+
+### Current blockers / gates
+
+- **R2-A M4.13**: owner sign-off pending before destructive `DROP TABLE` / dbtombstone moves.
+- **Round 2 tracks (B–P)**: sequenced per `plan-round2-full-learning.md`; several have decision gates (P persistence choice, WD provenance, etc.). Do not advance gated tracks without owner decision.
+
+### Next actions
+
+1. Get owner sign-off for R2-A M4.13; then execute drop/tombstone checklist.
+2. Resume Round 2 in the declared sequence after gates cleared: ...K → P → N → O, then remaining tracks as planned.
+3. Keep per-repo progress trackers updated in their respective repos on each work session.
+
+---
+
 ## 2026-10-18 (Session — the MCP surface left the Worker; `mcp.zolai.space` is the native core)
 
 **The cutover is done.** `mcp.zolai.space` is answered by `zolai-core`, not the Cloudflare Worker.
@@ -510,11 +536,11 @@ Both pre-date the D1–D6 round and are **not** credited to any commit above:
 
 ### Auto-continue next
 
-1. Founder review of ChatGPT report v3.0  
-2. Speaker interviews (KR5.1)  
-3. Gold annotation slices (KR3.2)  
-4. Grant application draft (KR4.4)  
-5. CARE mapping in data-governance + whitepaper citation scrub  
+1. Founder review of ChatGPT report v3.0
+2. Speaker interviews (KR5.1)
+3. Gold annotation slices (KR3.2)
+4. Grant application draft (KR4.4)
+5. CARE mapping in data-governance + whitepaper citation scrub
 
 ---
 
@@ -534,11 +560,11 @@ Both pre-date the D1–D6 round and are **not** credited to any commit above:
 
 ### Auto-continue next
 
-1. Founder review permission outreach emails  
-2. Masakhane join evidence (KR1.4)  
-3. Gold annotation slices (KR3.2) from annotation brief  
-4. **Commit docs + zolai-core fixes when asked**  
-5. CARE mapping in data-governance + whitepaper citation scrub  
+1. Founder review permission outreach emails
+2. Masakhane join evidence (KR1.4)
+3. Gold annotation slices (KR3.2) from annotation brief
+4. **Commit docs + zolai-core fixes when asked**
+5. CARE mapping in data-governance + whitepaper citation scrub
 
 ---
 
@@ -554,10 +580,10 @@ Both pre-date the D1–D6 round and are **not** credited to any commit above:
 
 ### Next (auto-continue candidates)
 
-1. Locate/create CREDITS + fill license inventory rows  
-2. Verify NatGeo / Microsoft LINGUA official pages or mark NOT FOUND  
-3. Annotate FineWeb2 + HPLT reading notes in `docs/research/papers/`  
-4. Full `pytest` smoke in zolai-core for CI confidence  
+1. Locate/create CREDITS + fill license inventory rows
+2. Verify NatGeo / Microsoft LINGUA official pages or mark NOT FOUND
+3. Annotate FineWeb2 + HPLT reading notes in `docs/research/papers/`
+4. Full `pytest` smoke in zolai-core for CI confidence
 
 ---
 
@@ -1591,7 +1617,7 @@ implement phase for **P1→P4** (P5 Studio UI + P6 deploy remain open).
 
 ### Documentation Created ✅
 - `docs/architecture/CIRCUIT_BREAKER.md` — Complete architecture doc
-- `docs/architecture/NOTIFICATIONS.md` — Complete architecture doc  
+- `docs/architecture/NOTIFICATIONS.md` — Complete architecture doc
 - `docs/operations/DEPLOY_RUNBOOK.md` — 7-point verify matrix, rollback, troubleshooting
 
 ### Plans Updated ✅

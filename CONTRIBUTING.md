@@ -144,19 +144,18 @@ security(mcp): patch authentication bypass
 ## 🌿 Language Standards
 
 ### ZVS 2018 Compliance (CRITICAL)
-All Zolai text MUST follow ZVS 2018 orthography:
+All Zolai text MUST follow ZVS 2018 orthography. The canonical rules live in `zolai-core/zolai/zvs/rules_data.py`.
 
-| ❌ Forbidden | ✅ Correct | Meaning |
-|-------------|-----------|---------|
-| pathian | pasian | God |
-| ram | gam | earth/ground |
-| fapa | tapa | father |
-| bawipa | topa | lord/master |
-| siangpahrang | kumpipa | savior |
-| cu/cun | tua | you/your |
-| suah | chuak | go out |
-| zalenna | suahtakna | to know |
-| nunnak | nuntakna | to see |
+| ❌ Do not use | ✅ Use instead | Notes |
+|---------------|----------------|-------|
+| pathian | pasian | deprecated orthography |
+| ram | gam | deprecated orthography |
+| fapa | tapa | deprecated orthography |
+| bawipa | topa | deprecated orthography |
+| siangpahrang | kumpipa | deprecated orthography |
+| suah | suahtakna | Stem II nominalization |
+
+> **Dialect note:** `cu`/`cun` are not Zolai words — they are other-dialect forms (e.g., Hakha/Lai). Do not write them in Zolai text; use the appropriate Zolai form such as `tua` when the meaning is "that/when", depending on context. They are treated as dialect intrusions, not Zolai vocabulary.
 
 ### Word Order
 - **SOV** is standard (Subject-Object-Verb)

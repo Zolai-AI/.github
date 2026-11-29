@@ -1,7 +1,8 @@
 # Zolai-AI — Code Standards
 
 - **Language ground truth:** ZVS 2018, SOV word order, ergative `in`.
-  Forbidden deprecated forms: `pathian`, `ram`, `fapa`, `bawipa`, `siangpahrang`, `cu/cun`.
+  Forbidden deprecated forms: `pathian`, `ram`, `fapa`, `bawipa`, `siangpahrang`.
+  Dialect intrusions (not Zolai): `cu`/`cun` (Hakha/Lai) — use the appropriate Zolai form, e.g. `tua` for "that/when" where context fits.
 - **Git:** Conventional Commits; work on `main`; keep tree clean (0 dirty) before push.
 - **Python:** ruff; type hints on public API.
 - **TS/Next:** strict mode; Prettier + ESLint.

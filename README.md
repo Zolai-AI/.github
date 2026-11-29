@@ -28,22 +28,23 @@ community-informed Zomi language-technology ecosystem. Canonical text:
 
 | Repo | Purpose | Status | Stars |
 |------|---------|:------:|:-----:|
-| [`zolai-core`](https://github.com/Zolai-AI/zolai-core) | Python toolkit + RAG Knowledge Brain | ✅ Active | — |
-| [`zolai-web`](https://github.com/Zolai-AI/zolai-web) | Learner platform (Next.js + Hono + Prisma) | ✅ Active | — |
+| [`.github`](https://github.com/Zolai-AI/.github) | Org profile + community files + workflows (this repo) | ✅ Active | — |
+| [`zolai-core`](https://github.com/Zolai-AI/zolai-core) | Python toolkit + RAG Knowledge Brain; serves MCP at `/api/v1/mcp` | ✅ Active | — |
+| [`zolai-web`](https://github.com/Zolai-AI/zolai-web) | Learner platform (Next.js + Hono + Prisma) | 🔄 Beta | — |
 | [`zolai-tauri`](https://github.com/Zolai-AI/zolai-tauri) | Offline desktop app (Tauri 2) | 🔄 Early | — |
 | [`zolai-datasets`](https://github.com/Zolai-AI/zolai-datasets) | Bilingual corpora & datasets (HF/Kaggle) | ✅ Active | — |
-| [`zolai-training`](https://github.com/Zolai-AI/zolai-training) | LoRA/QLoRA fine-tuning + GGUF export | 🔄 Early | — |
+| [`zolai-training`](https://github.com/Zolai-AI/zolai-training) | LoRA/QLoRA fine-tuning + GGUF export | 🔄 Research | — |
 | [`zolai-wiki`](https://github.com/Zolai-AI/zolai-wiki) | Knowledge base (grammar, vocab, curriculum) | ✅ Active | — |
-| [`zolai-mcp-server`](https://github.com/Zolai-AI/zolai-mcp-server) | Legacy MCP wrapper (Cloudflare Worker); live MCP is a route in `zolai-core` | 🗄️ Legacy | — |
-| [`zolai-landing`](https://github.com/Zolai-AI/zolai-landing) | Org landing page for zolai.space | ✅ Live | — |
-| [`zolai-ai.github.io`](https://github.com/Zolai-AI/zolai-ai.github.io) | GitHub Pages org landing | ✅ Live | — |
-| [`.github`](https://github.com/Zolai-AI/.github) | Org profile + community + workflows | ✅ Complete | — |
-| [`zolai-journey`](https://github.com/Zolai-AI/zolai-journey) | Cinematic history timeline (React + Vite) | 🔄 Early | — |
-| [`zolai-explorer`](https://github.com/Zolai-AI/zolai-explorer) | Studio workbench at studio.zolai.space (React + Vite + shadcn/ui) | ✅ Live | — |
-| [`zolai-tts`](https://github.com/Zolai-AI/zolai-tts) | Text-to-speech research and tooling | 🔄 Early | — |
+| [`zolai-ai.github.io`](https://github.com/Zolai-AI/zolai-ai.github.io) | GitHub Pages org site | ✅ Live | — |
+| [`zolai-mcp-server`](https://github.com/Zolai-AI/zolai-mcp-server) | Legacy MCP wrapper — live MCP server is a route in `zolai-core` | ⚠️ Legacy | — |
+| [`zolai-landing`](https://github.com/Zolai-AI/zolai-landing) | Org landing page for zolai.space (React + Vite + Three.js) | ✅ Live | — |
+| [`zolai-journey`](https://github.com/Zolai-AI/zolai-journey) | Cinematic history timeline at journey.zolai.space (React + Vite + Framer Motion) | ✅ Live | — |
+| [`zolai-explorer`](https://github.com/Zolai-AI/zolai-explorer) | Studio workbench for the zolai-core API at studio.zolai.space (React + Vite + shadcn/ui) | ✅ Live | — |
+| [`zolai-ai-kit`](https://github.com/Zolai-AI/zolai-ai-kit) | Shared TS client/types (`@zolai/ai-kit`) — linked into zolai-explorer (ADR-020, local-only) | 🔄 Early | — |
+| [`zolai-tts`](https://github.com/Zolai-AI/zolai-tts) | Text-to-speech research and tooling (separate git repo) | 🔄 Early | — |
 | `zolai-ai-local` (local-only) | Local Gemini research workspace; not an org repo | 🖥️ Local | — |
 
-13 tracked org repos are listed above; `zolai-ai-local` is a local-only workspace.
+14 org repos are listed above, plus `zolai-ai-local` (local-only workspace).
 
 ## Live URLs
 
@@ -70,7 +71,7 @@ zolai-landing → Cloudflare Pages → zolai.space (org landing page)
 
 ## Data
 
-All data lives in the canonical `data/zolai.db` (SQLite WAL): **126 user tables / 2.80 GB / 3,266,049 rows (as of 2026-10-30)**. Canonical counts: [`docs/database/tables.md`](docs/database/tables.md).
+All data lives in the canonical `data/zolai.db` (SQLite WAL, ~132 tables; schema owned by `zolai-core`). Snapshot (2026-10-30): ~126 user tables / ~2.80 GB / ~3.27M rows. Canonical counts: [`docs/database/tables.md`](docs/database/tables.md).
 
 | Table | Rows | Purpose |
 |-------|------|---------|

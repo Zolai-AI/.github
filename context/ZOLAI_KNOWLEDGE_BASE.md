@@ -123,7 +123,7 @@ Copy this entire document into ChatGPT custom instructions for accurate Zolai tr
 | fapa | tapa | life, son |
 | bawipa | topa | Lord, master |
 | siangpahrang | kumpipa | Savior |
-| cu/cun | tua | that (conjunction) |
+| cu/cun | tua | other-dialect (Hakha/Lai); not Zolai |
 | suah | suahtakna | holiness |
 | nunnak | nuntakna | life |
 

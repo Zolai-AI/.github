@@ -1240,7 +1240,7 @@ ka it na uh ka Sep khawp na uh a om sa mah bangin
 | `fapa` | `tapa` | life/son | ALWAYS use `tapa` |
 | `bawipa` | `topa` | Lord | ALWAYS use `topa` |
 | `siangpahrang` | `kumpipa` | Savior | ALWAYS use `kumpipa` |
-| `cu/cun` | `tua` | that (conjunction) | ALWAYS use `tua` |
+| `cu`/`cun` | `tua` (context-dependent) | other-dialect (Hakha/Lai), not Zolai | Do not use in Zolai; use appropriate Zolai form such as `tua` where it fits |
 | `suah` | `suahtakna` | holiness | Context-dependent |
 | `nunnak` | `nuntakna` | life | Context-dependent |
 
@@ -1253,7 +1253,7 @@ ka it na uh ka Sep khawp na uh a om sa mah bangin
 | life/son | `tapa` | `fapa` | `Ka tapa hi.` |
 | Lord | `topa` | `bawipa` | `Topa in...` |
 | Savior | `kumpipa` | `siangpahrang` | `Kumpipa hi.` |
-| that | `tua` | `cu/cun` | `Tua ciangin...` |
+| that/when (Zolai) | `tua` | `cu/cun` (Hakha/Lai dialect intrusion, not Zolai) | `Tua ciangin...` |
 
 ### ZVS 2018 Standard Notes
 

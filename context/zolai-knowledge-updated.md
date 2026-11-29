@@ -62,7 +62,7 @@
 - fapa → **tapa** (son/life)
 - bawipa → **topa** (lord/master)
 - siangpahrang → **kumpipa** (savior)
-- cu/cun → **tua** (that/when)
+- cu/cun (Hakha/Lai dialect intrusion, not Zolai) → **tua** (that/when, context-dependent)
 - suah → **suahtakna** (holiness, context-dependent)
 - nunnak → **nuntakna** (life)
 

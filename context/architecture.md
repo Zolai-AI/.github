@@ -270,7 +270,7 @@ pcore-brain API (task: "zolai"):
 | `fapa` | `tapa` | life |
 | `bawipa` | `topa` | Lord, master |
 | `siangpahrang` | `kumpipa` | Savior |
-| `cu/cun` | `tua` | that (conjunction) |
+| `cu/cun` | `tua` | other-dialect (Hakha/Lai), not Zolai |
 | `suah` | `suahtakna` | holiness (context-dependent) |
 | `nunnak` | `nuntakna` | life (context-dependent) |
 

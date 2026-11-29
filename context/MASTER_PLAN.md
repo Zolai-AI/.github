@@ -1,8 +1,10 @@
 # Zolai-AI Master Plan
 
+**Last reviewed:** 2026-11-25 — reviewed during workspace plan refresh. Verify milestone statuses against current repo/DB evidence before execution.
+
 ## Principles
 - We credit the source materials used to build the Zolai learning system. Source corpora (Bible translations, dictionaries, web-scraped Zolai corpus) are processed into our own cleaned, ZVS-2018-aligned `data/zolai.db`.
-- Canonical data store: `data/zolai.db` (SQLite WAL, ~2.3GB, 99 tables, ~3.3M rows)
+- Canonical data store: `data/zolai.db` (SQLite WAL, ~132 tables; schema owned by `zolai-core`; snapshot ~2.8 GB / ~3.27M rows)
 - All reads from DB, not JSONL files
 
 ## Data Flow
