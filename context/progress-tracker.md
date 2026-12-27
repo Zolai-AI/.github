@@ -1582,7 +1582,7 @@ implement phase for **P1→P4** (P5 Studio UI + P6 deploy remain open).
 - Jinja2 templates: error_alert, warning_alert, user_activity, admin_action, system_event (HTML + text)
 - Admin API: `/api/v1/admin/notifications` (templates CRUD, preferences CRUD, test-send, admin-alert, history)
 - Rate limiting: 10/min per recipient; deduplication: 5 min window
-- SMTP config via env: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (peterpausianlian2020@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
+- SMTP config via env: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (pcore.amp001@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
 - Feature flag: `ZOLAI_NOTIFICATIONS_ENABLED=true`
 - Added deps: `aiosmtplib>=3.0.0`, `tenacity>=9.0.0`
 - Tables: `notifications`, `notification_preferences`, `notification_templates` (additive migration)
@@ -1625,7 +1625,7 @@ implement phase for **P1→P4** (P5 Studio UI + P6 deploy remain open).
 - Jinja2 templates: error_alert, warning_alert, user_activity, admin_action, system_event (HTML + text)
 - Admin API: `/api/v1/admin/notifications` (templates CRUD, preferences CRUD, test-send, admin-alert, history)
 - Rate limiting: 10/min per recipient; deduplication: 5 min window
-- SMTP config via env: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (peterpausianlian2020@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
+- SMTP config via env: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (pcore.amp001@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
 - Feature flag: `ZOLAI_NOTIFICATIONS_ENABLED=true`
 - Added deps: `aiosmtplib>=3.0.0`
 - Tables: `notifications`, `notification_preferences`, `notification_templates` (additive migration)

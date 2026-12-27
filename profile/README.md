@@ -135,7 +135,7 @@ See [CONTRIBUTING.md](https://github.com/Zolai-AI/.github/blob/main/CONTRIBUTING
 
 - **GitHub Issues** — bugs, features
 - **GitHub Discussions** — questions, ideas
-- **Email** — peterpausianlian2020@gmail.com
+- **Email** — pcore.amp001@gmail.com
 
 ---
 

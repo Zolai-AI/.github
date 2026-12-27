@@ -23,7 +23,7 @@ The notification system provides async email alerts for system events, errors, w
 |----------|---------|-------------|
 | `SMTP_HOST` | smtp.gmail.com | SMTP server host |
 | `SMTP_PORT` | 587 | SMTP server port |
-| `SMTP_USER` | (required) | SMTP username (peterpausianlian2020@gmail.com) |
+| `SMTP_USER` | (required) | SMTP username (pcore.amp001@gmail.com) |
 | `SMTP_PASS` | (required) | SMTP password/app password (<gmail-app-password>) |
 | `SMTP_FROM` | pcore.system@gmail.com | From email address |
 | `SMTP_TLS` | true | Use TLS |
@@ -48,11 +48,11 @@ Each template has both `.html` and `.txt` versions in `zolai/notifications/templ
 # Gmail (using app password)
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=peterpausianlian2020@gmail.com
+SMTP_USER=pcore.amp001@gmail.com
 SMTP_PASS=<gmail-app-password>
 SMTP_FROM=pcore.system@gmail.com
 SMTP_TLS=true
-ADMIN_EMAILS=peterpausianlian2020@gmail.com
+ADMIN_EMAILS=pcore.amp001@gmail.com
 ZOLAI_NOTIFICATIONS_ENABLED=true
 ```
 
