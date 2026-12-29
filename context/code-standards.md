@@ -92,11 +92,11 @@ except RuntimeError:
 # Required for production
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USER=peterpausianlian2020@gmail.com
+SMTP_USER=pcore.amp001@gmail.com
 SMTP_PASS=<gmail-app-password>
 SMTP_FROM=pcore.system@gmail.com
 SMTP_TLS=true
-ADMIN_EMAILS=peterpausianlian2020@gmail.com
+ADMIN_EMAILS=pcore.amp001@gmail.com
 ZOLAI_NOTIFICATIONS_ENABLED=true
 ```
 

@@ -314,7 +314,7 @@ Async email alerts for system events with circuit breaker protection:
 - **Admin API**: `/api/v1/admin/notifications` (templates CRUD, preferences, test-send, history)
 - **Rate Limiting**: 10/min per recipient; **Deduplication**: 5 min window
 - **SMTP**: `aiosmtplib` with `smtp_email` circuit breaker
-- **Config**: `SMTP_HOST`, `SMTP_USER` (peterpausianlian2020@gmail.com), `SMTP_PASS`, `ADMIN_EMAILS`, `ZOLAI_NOTIFICATIONS_ENABLED=true`
+- **Config**: `SMTP_HOST`, `SMTP_USER` (pcore.amp001@gmail.com), `SMTP_PASS`, `ADMIN_EMAILS`, `ZOLAI_NOTIFICATIONS_ENABLED=true`
 - **Integration Points**: Auth session router, AI providers router, Agent orchestrator, Server exception handlers
 
 See: `docs/architecture/NOTIFICATIONS.md`

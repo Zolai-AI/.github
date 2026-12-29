@@ -462,7 +462,7 @@ PLAN_READY
 - [x] Jinja2 templates: error_alert, warning_alert, user_activity, admin_action, system_event (HTML + text)
 - [x] Admin API: `/api/v1/admin/notifications` (templates CRUD, preferences CRUD, test-send, admin-alert, history)
 - [x] Rate limiting: 10/min per recipient; deduplication: 5 min window
-- [x] SMTP config: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (peterpausianlian2020@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
+- [x] SMTP config: `SMTP_HOST`, `SMTP_PORT=587`, `SMTP_USER` (pcore.amp001@gmail.com), `SMTP_PASS` (<gmail-app-password>), `SMTP_FROM` (pcore.system@gmail.com), `SMTP_TLS=true`, `ADMIN_EMAILS`
 - [x] Feature flag: `ZOLAI_NOTIFICATIONS_ENABLED=true`
 - [x] Integration points: login/logout, provider test/activate, agent run failures, 5xx exceptions
 - [x] 16 tests in `tests/test_notifications.py`
